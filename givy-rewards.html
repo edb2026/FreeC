@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GivyRewards</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+body {
+    font-family: 'Nunito', system-ui;
+    background: #1a1a2e;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.screen { display: none; }
+
+.page-bg {
+    background: #1a1a2e;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 22px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    margin-bottom: 14px;
+}
+
+.border-red { border: 2px solid #ef4444 !important; }
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.brand {
+    text-align: center;
+    line-height: 1.1;
+    padding: 6px 0 4px;
+}
+
+.givy {
+    font-size: 38px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.rewards {
+    font-size: 36px;
+    font-weight: 900;
+    color: #FFD700;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.tagline {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(0,0,0,0.25);
+    display: inline-block;
+    padding: 3px 14px;
+    border-radius: 20px;
+    margin-top: 5px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.page-sub {
+    font-size: 14px;
+    color: #94a3b8;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.btn {
+    background: #059669;
+    color: white;
+    padding: 16px;
+    width: 100%;
+    border-radius: 18px;
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(5,150,105,0.45);
+    margin-bottom: 14px;
+    display: block;
+    border: none;
+    cursor: pointer;
+}
+
+.scale-bar-wrap {
+    height: 22px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: #e5e7eb;
+    margin-bottom: 10px;
+}
+
+.scale-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 33%, #8b5cf6 66%, #10b981 100%);
+}
+
+.scale-labels {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: center;
+}
+
+.scale-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.scale-label .icon { font-size: 22px; }
+.scale-label .lname { font-size: 13px; font-weight: 900; }
+.scale-label .pct {
+    font-size: 14px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 99px;
+    color: white;
+}
+.scale-label .items-count {
+    font-size: 11px;
+    color: #6b7280;
+    font-weight: 700;
+}
+
+.gold-pct    { background: #d97706; }
+.diamond-pct { background: #7c3aed; }
+.champ-pct   { background: #059669; }
+
+.card h3 {
+    font-size: 16px;
+    font-weight: 900;
+    color: #111827;
+    margin-bottom: 3px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #4b5563;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.inp {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    font-family: 'Nunito', system-ui;
+    font-weight: 700;
+    width: 100%;
+    color: #111827;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.inp:focus {
+    outline: none;
+    border-color: #059669;
+    background: #fff;
+}
+
+.inp::placeholder { color: #9ca3af; }
+
+.section-label {
+    font-size: 11px;
+    font-weight: 900;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 14px 0 8px;
+}
+
+.back-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header style="background: linear-gradient(135deg,#059669 0%,#047857 100%); padding:16px;">
+    <div class="brand">
+        <div class="givy">Givy</div>
+        <div class="rewards">REWARDS</div>
+        <div class="tagline">✨ Get rewarded for giving ✨</div>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<div id="home" class="screen">
+<div class="page-bg">
+
+```
+<div class="page-title">Give away your stuff</div>
+<div class="page-sub">Furniture, household items, office equipment. We pick up for free.</div>
+
+<div class="card">
+    <div style="font-size:17px;font-weight:900;color:#111827;margin-bottom:4px;">🔥 Rewards System</div>
+    <div style="font-size:13px;color:#4b5563;font-weight:700;margin-bottom:14px;">The more you give — the more you save</div>
+
+    <div class="scale-bar-wrap">
+        <div class="scale-bar" style="width:100%"></div>
+    </div>
+
+    <div class="scale-labels">
+        <div class="scale-label">
+            <span class="icon">🥇</span>
+            <span class="lname" style="color:#d97706;">Gold</span>
+            <span class="pct gold-pct">20%</span>
+            <span class="items-count">1–3 items</span>
+        </div>
+        <div class="scale-label">
+            <span class="icon">💎</span>
+            <span class="lname" style="color:#7c3aed;">Diamond</span>
+            <span class="pct diamond-pct">30%</span>
+            <span class="items-count">4–7 items</span>
+        </div>
+        <div class="scale-label">
+            <span class="icon">🏆</span>
+            <span class="lname" style="color:#059669;">Champion</span>
+            <span class="pct champ-pct">50%</span>
+            <span class="items-count">7+ items</span>
+        </div>
+    </div>
+</div>
+
+<button onclick="go('post')" class="btn">📦 Post an Item</button>
+
+<div class="card">
+    <div style="font-size:32px;margin-bottom:8px;">🚚</div>
+    <h3>Free Pickup</h3>
+    <p>We collect your items for free at your chosen time</p>
+</div>
+
+<div class="card">
+    <div style="font-size:32px;margin-bottom:8px;">📸</div>
+    <h3>Upload Photos</h3>
+    <p>Add multiple photos of your item</p>
+</div>
+
+<div class="card">
+    <div style="font-size:32px;margin-bottom:8px;">🏆</div>
+    <h3>Reward Levels</h3>
+    <p>More giving = higher discounts on future orders</p>
+</div>
+```
+
+</div>
+</div>
+
+<!-- POST -->
+
+<div id="post" class="screen">
+<div class="page-bg">
+
+```
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button class="back-btn" onclick="go('home')">← Back</button>
+    <span style="color:white;font-size:20px;font-weight:900;">Post an Item</span>
+</div>
+
+<div class="card">
+    <div class="section-label">Item Details</div>
+    <input id="title" placeholder="Item title" class="inp">
+    <textarea id="desc" placeholder="Description" class="inp" rows="3" style="resize:none;"></textarea>
+
+    <div class="section-label">Pickup Address</div>
+    <input id="address" placeholder="Street address" class="inp">
+
+    <div class="section-label">Pickup Date &amp; Time</div>
+    <input type="date" id="date" class="inp">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <input type="time" id="t1" class="inp" style="margin-bottom:0;">
+        <input type="time" id="t2" class="inp" style="margin-bottom:0;">
+    </div>
+
+    <div class="section-label" style="margin-top:14px;">Contact</div>
+    <input id="email" placeholder="Email" class="inp">
+    <input id="phone" placeholder="Phone" class="inp">
+
+    <div class="section-label">Photos</div>
+    <input type="file" id="photo" multiple accept="image/*" style="color:#374151;font-weight:700;font-size:13px;margin-bottom:14px;width:100%;">
+
+    <button onclick="submitPost(event)" class="btn" style="margin-bottom:0;">✅ Submit Request</button>
+</div>
+```
+
+</div>
+</div>
+
+<!-- LIST -->
+
+<div id="list" class="screen">
+<div class="page-bg">
+
+```
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+    <button class="back-btn" onclick="go('home')">← Back</button>
+    <span style="color:white;font-size:20px;font-weight:900;">My Requests</span>
+</div>
+
+<div id="items"></div>
+```
+
+</div>
+</div>
+
+<script>
+let items = JSON.parse(localStorage.getItem("items") || "[]");
+
+function go(id){
+    document.querySelectorAll('.screen').forEach(s => s.style.display='none');
+    document.getElementById(id).style.display='block';
+    if(id==='list') render();
+}
+go('home');
+
+function setError(el){ el.style.borderColor='#ef4444'; }
+function clearErrors(){ document.querySelectorAll('.inp').forEach(i => i.style.borderColor='#e5e7eb'); }
+function isEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+function getLevel(count){
+    if(count >= 7) return {name:"Champion", discount:"50%", emoji:"🏆", color:"#059669"};
+    if(count >= 4) return {name:"Diamond",  discount:"30%", emoji:"💎", color:"#7c3aed"};
+    if(count >= 1) return {name:"Gold",     discount:"20%", emoji:"🥇", color:"#d97706"};
+    return {name:"New", discount:"0%", emoji:"⭐", color:"#6b7280"};
+}
+
+function submitPost(e){
+    e.preventDefault();
+    clearErrors();
+
+    let title   = document.getElementById('title');
+    let desc    = document.getElementById('desc');
+    let address = document.getElementById('address');
+    let date    = document.getElementById('date');
+    let t1      = document.getElementById('t1');
+    let t2      = document.getElementById('t2');
+    let email   = document.getElementById('email');
+    let phone   = document.getElementById('phone');
+    let photo   = document.getElementById('photo');
+
+    let err=false;
+    if(!title.value)  { setError(title);   err=true; }
+    if(!desc.value)   { setError(desc);    err=true; }
+    if(!address.value){ setError(address); err=true; }
+    if(!date.value)   { setError(date);    err=true; }
+    if(!t1.value||!t2.value){ setError(t1); setError(t2); err=true; }
+
+    if(!email.value && !phone.value){
+        setError(email); setError(phone);
+        alert("Email or Phone required");
+        return;
+    }
+    if(email.value && !isEmail(email.value)){
+        setError(email);
+        alert("Invalid email");
+        return;
+    }
+    if(err){ alert("Please fill all required fields"); return; }
+
+    let photos=[];
+    for(let f of photo.files){ photos.push(URL.createObjectURL(f)); }
+
+    let item={
+        id:Date.now(),
+        title:title.value,
+        desc:desc.value,
+        address:address.value,
+        date:date.value,
+        time:`${t1.value} – ${t2.value}`,
+        email:email.value,
+        phone:phone.value,
+        photos:photos
+    };
+
+    items.unshift(item);
+    localStorage.setItem("items", JSON.stringify(items));
+    alert("Saved successfully!");
+    go('list');
+}
+
+function render(){
+    let box=document.getElementById('items');
+    box.innerHTML="";
+
+    let level=getLevel(items.length);
+
+    box.innerHTML+=`
+    <div class="card" style="display:flex;align-items:center;gap:14px;">
+        <span style="font-size:38px;">${level.emoji}</span>
+        <div>
+            <div style="font-size:11px;color:#6b7280;font-weight:800;text-transform:uppercase;letter-spacing:1px;">Your Level</div>
+            <div style="font-size:22px;font-weight:900;color:${level.color};">${level.name}</div>
+            <div style="font-size:14px;font-weight:800;color:#374151;">Discount: <span style="color:${level.color};font-size:17px;">${level.discount}</span></div>
+        </div>
+    </div>`;
+
+    if(items.length===0){
+        box.innerHTML+=`<div class="card" style="text-align:center;padding:32px 18px;">
+            <div style="font-size:44px;margin-bottom:10px;">📭</div>
+            <div style="font-size:17px;font-weight:900;color:#111827;">No requests yet</div>
+            <div style="font-size:13px;color:#6b7280;font-weight:700;margin-top:4px;">Post your first item to get started</div>
+        </div>`;
+        return;
+    }
+
+    items.forEach(i=>{
+        box.innerHTML+=`
+        <div class="card">
+            <div style="font-size:17px;font-weight:900;color:#111827;margin-bottom:6px;">${i.title}</div>
+            <div style="font-size:13px;color:#374151;font-weight:700;margin-bottom:8px;">${i.desc}</div>
+            <div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:2px;">📍 ${i.address}</div>
+            <div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:2px;">📅 ${i.date} &nbsp;⏰ ${i.time}</div>
+            ${i.email?`<div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:2px;">📧 ${i.email}</div>`:''}
+            ${i.phone?`<div style="font-size:12px;color:#6b7280;font-weight:700;margin-bottom:2px;">📱 ${i.phone}</div>`:''}
+            ${i.photos.length?`
+            <div class="photo-grid" style="margin-top:10px;">
+                ${i.photos.map(p=>`<img src="${p}" style="width:100%;height:80px;object-fit:cover;border-radius:10px;"/>`).join("")}
+            </div>`:""}
+        </div>`;
+    });
+}
+</script>
+
+</body>
+</html>
